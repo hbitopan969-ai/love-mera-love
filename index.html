@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bito ❤️ Sarala - Our Love Story</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght=700&family=Poppins:wght=300;400;600&display=swap');
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #feada6 100%);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            overflow-x: hidden;
+            color: #4a1525;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Abstract Liquid Blobs */
+        .liquid-blob {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: 1;
+            opacity: 0.7;
+            animation: floatBlob 8s ease-in-out infinite alternate;
+        }
+
+        .blob1 { width: 300px; height: 300px; background: #ff5e62; top: 10%; left: 15%; }
+        .blob2 { width: 250px; height: 250px; background: #ff99ca; bottom: 10%; right: 15%; animation-delay: -4s; }
+
+        @keyframes floatBlob {
+            0% { transform: translateY(0) scale(1) rotate(0deg); }
+            100% { transform: translateY(-30px) scale(1.1) rotate(180deg); }
+        }
+
+        /* Container - Liquid Glassmorphism */
+        .glass-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            max-width: 650px;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(16px) saturate(120%);
+            -webkit-backdrop-filter: blur(16px) saturate(120%);
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            box-shadow: 0 8px 32px 0 rgba(255, 105, 180, 0.2);
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: inset 0 0 15px rgba(255, 255, 255, 0.2);
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            color: #ff3366;
+            margin-bottom: 30px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: pulseTitle 2s infinite ease-in-out;
+        }
+
+        @keyframes pulseTitle {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .couple-photos {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 35px;
+            flex-wrap: wrap;
+        }
+
+        .photo-box {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .photo-frame {
+            position: relative;
+            width: 170px;
+            height: 170px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(45deg, #ff3366, #ff99ca);
+            box-shadow: 0 8px 20px rgba(255, 51, 102, 0.3);
+            transition: transform 0.4s ease;
+            z-index: 5;
+        }
+
+        .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 3px solid #fff;
+        }
+
+        .heart-separator {
+            font-size: 2.5rem;
+            color: #ff3366;
+            animation: beat 1.2s infinite;
+            z-index: 5;
+        }
+
+        @keyframes beat {
+            0%, 100% { transform: scale(1); }
+            25% { transform: scale(1.2); }
+            40% { transform: scale(1.1); }
+            60% { transform: scale(1.25); }
+        }
+
+        .name-label {
+            margin-top: 8px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #4a1525;
+            letter-spacing: 1px;
+            position: relative;
+            z-index: 5;
+        }
+
+        /* Falling Name Hearts Container */
+        .name-heart-container {
+            position: absolute;
+            top: 100%;
+            width: 100%;
+            height: 100px;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        .falling-name-heart {
+            position: absolute;
+            color: #ff3366;
+            font-size: 12px;
+            opacity: 0.8;
+            animation: fallDown 2s linear infinite;
+        }
+
+        @keyframes fallDown {
+            0% { transform: translateY(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(80px) scale(1.2); opacity: 0; }
+        }
+
+        .love-letter {
+            background: rgba(255, 255, 255, 0.25);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+            text-align: left;
+            line-height: 1.6;
+            font-size: 1rem;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-height: 350px;
+            overflow-y: auto;
+        }
+
+        .love-letter p { margin-bottom: 15px; }
+
+        .audio-player-container {
+            background: rgba(255, 255, 255, 0.3);
+            padding: 15px 20px;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 4px 15px rgba(255, 105, 180, 0.15);
+            margin-top: 10px;
+            width: 100%;
+            max-width: 450px;
+        }
+
+        audio { width: 100%; outline: none; }
+
+        .music-title {
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #ff3366;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        /* Welcome Overlay Screen for Autoplay */
+        .welcome-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.8s ease, visibility 0.8s;
+            text-align: center;
+            padding: 20px;
+        }
+
+        .welcome-box {
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 30px rgba(255, 105, 180, 0.2);
+        }
+
+        .welcome-box h2 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3rem;
+            color: #ff3366;
+            margin-bottom: 15px;
+        }
+
+        .welcome-box p {
+            font-size: 1.1rem;
+            margin-bottom: 25px;
+            color: #4a1525;
+        }
+
+        .heart-btn {
+            background: linear-gradient(45deg, #ff3366, #ff99ca);
+            color: white;
+            border: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 5px 15px rgba(255, 51, 102, 0.4);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .heart-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 25px rgba(255, 51, 102, 0.6);
+        }
+
+        @media (max-width: 480px) {
+            h1 { font-size: 2.5rem; }
+            .photo-frame { width: 130px; height: 130px; }
+            .glass-container { padding: 25px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Welcome screen to trigger music permission smoothly -->
+    <div class="welcome-overlay" id="welcomeOverlay">
+        <div class="welcome-box">
+            <h2>Welcome Sarala ❤️</h2>
+            <p>Bito has a special romantic surprise for you... 🥹✨</p>
+            <button class="heart-btn" onclick="startLoveStory()">Open Surprise 💖</button>
+        </div>
+    </div>
+
+    <div class="liquid-blob blob1"></div>
+    <div class="liquid-blob blob2"></div>
+
+    <div class="glass-container">
+        <h1>Bito ❤️ Sarala</h1>
+
+        <div class="couple-photos">
+            <!-- Bito Photo Box -->
+            <div class="photo-box">
+                <div class="photo-frame">
+                    <img src="https://ibb.co/Y7YDqWDd" alt="Bito" onerror="this.src='https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400';">
+                </div>
+                <div class="name-label">BITO</div>
+                <div class="name-heart-container" id="bitoHearts"></div>
+            </div>
+
+            <div class="heart-separator">💖</div>
+
+            <!-- Sarala Photo Box -->
+            <div class="photo-box">
+                <div class="photo-frame">
+                    <img src="https://ibb.co/Y4Xs667q" alt="Sarala" onerror="this.src='https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400';">
+                </div>
+                <div class="name-label">SARALA</div>
+                <div class="name-heart-container" id="saralaHearts"></div>
+            </div>
+        </div>
+
+        <div class="love-letter">
+            <p><strong>💖 My Love 💖</strong></p>
+            <p>🥹 I just want you to know how much you mean to me. Since you came into my life, everything feels more beautiful and meaningful. 🌸✨ Your smile brightens my darkest days 😊☀️, your voice brings peace to my heart 💞, and your love gives me strength every single day. 💪❤️ No matter how busy life gets ⏳ or how far apart we are 🌍, my heart will always choose you. 💘</p>
+            
+            <p>🤝 I promise to stand by your side, support your dreams 🌈, make you smile every day 😘, and love you with all my heart. ❤️ You are not just my girlfriend—you are my best friend 🫶, my happiness 😊, my safe place 🏡, and my forever. ♾️💕 Every moment spent with you becomes a beautiful memory that I will always cherish. 📸💖</p>
+            
+            <p>🙏 Thank you for loving me ❤️, believing in me 🌹, and making my life so special. ✨ I may not be perfect 😌, but my love for you is real 💯, honest 🤍, and endless. ♾️💕 I hope we stay together through every joy 😄, every challenge 💪, and every season of life. 🌈🍂❄️🌸</p>
+            
+            <p>💍 I love you today ❤️, tomorrow 💖, and forever. ♾️🌹 You will always have a special place in my heart. 💓 No matter what happens, I will never stop loving you. 🥹❤️</p>
+            
+            <p style="text-align: right; font-family: 'Dancing Script', cursive; font-size: 1.8rem; color: #ff3366; margin-top: 15px;">Forever Yours... 💍❤️🌹</p>
+        </div>
+
+        <div class="music-title">🎵 Our Love Anthem 🎵</div>
+        <div class="audio-player-container">
+            <audio id="loveAudio" controls loop>
+                <source src="https://files.catbox.moe/fqfyh7.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </div>
+    </div>
+
+    <script>
+        // Play song and hide introduction screen
+        function startLoveStory() {
+            const audio = document.getElementById('loveAudio');
+            const overlay = document.getElementById('welcomeOverlay');
+            
+            audio.play().catch(error => console.log("Playback interaction handled."));
+            
+            overlay.style.opacity = '0';
+            setTimeout(() => {
+                overlay.style.visibility = 'hidden';
+            }, 800);
+        }
+
+        // Global background falling hearts
+        function createGlobalHeart() {
+            const heart = document.createElement('div');
+            heart.innerHTML = '❤️';
+            heart.style.position = 'fixed';
+            heart.style.bottom = '-20px';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+            heart.style.opacity = Math.random() * 0.5 + 0.3;
+            heart.style.zIndex = '0';
+            heart.style.pointerEvents = 'none';
+            const duration = Math.random() * 6 + 4;
+            heart.style.transition = `transform ${duration}s linear, opacity ${duration}s linear`;
+            document.body.appendChild(heart);
+            setTimeout(() => {
+                heart.style.transform = `translateY(-105vh) translateX(${(Math.random() - 0.5) * 100}px) rotate(${Math.random() * 360}deg)`;
+                heart.style.opacity = '0';
+            }, 100);
+            setTimeout(() => { heart.remove(); }, duration * 1000);
+        }
+        setInterval(createGlobalHeart, 800);
+
+        // Falling mini hearts specifically under the names Bito & Sarala
+        function createNameHeart(containerId) {
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            const heart = document.createElement('div');
+            heart.classList.add('falling-name-heart');
+            
+            // Randomly choose between pink/red love emojis
+            const heartEmojis = ['❤️', '💖', '💝', '💕', '💘'];
+            heart.innerHTML = heartEmojis[Math.floor(Math.random() * heartEmojis.length)];
+            
+            heart.style.left = Math.random() * 60 + 20 + '%'; // centered under names
+            heart.style.animationDuration = Math.random() * 1 + 1.5 + 's'; // random speed
+            
+            container.appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 2000);
+        }
+
+        // Generate name falling hearts constantly
+        setInterval(() => {
+            createNameHeart('bitoHearts');
+            createNameHeart('saralaHearts');
+        }, 400);
+    </script>
+</body>
+</html>
